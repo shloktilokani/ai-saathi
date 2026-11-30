@@ -38,3 +38,11 @@ Append dated entries; supersede old ones explicitly rather than rewriting them.
 - Local development happens on `dev`; changes reach the protected `main` only through a PR.
 - Branch flow: `dev` → `main` PRs use rebase merge; auto-delete of merged branches is off so `dev`
   is kept. Details in the `github-operations` tailoring block.
+
+## 2026-12-01 — Branch flow (supersedes the `dev` entries above)
+- Short-lived branches per task (`feat/…`, `fix/…`, `docs/…`) from `main`, PR, squash merge,
+  auto-delete on. The long-lived `dev` branch was removed after PR #1.
+- Why: GitHub rebase merge also rewrites commit IDs (only content is preserved), so `dev` diverged
+  from `main` immediately after PR #1 and could only be realigned with a force-push, which is denied.
+- Gotcha: `git fetch origin main:main` matches the allowed `git fetch*` rule but writes the local
+  `main` ref; use `git switch main` + `git pull --ff-only` (both ask) instead.

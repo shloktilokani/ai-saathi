@@ -54,6 +54,7 @@ Intake (3–4 questions max) → personalised task map → reassurance note → 
 - Env: copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Never read or commit `.env`.
 - Git/GitHub permissions (`.claude/settings.json`): read-only `git`/`gh` commands run freely; every command that changes anything (local or remote, including all `gh api`) asks the user first; force-push, `reset --hard`, `git clean`, history rewrites, `gh repo delete`, `gh api` DELETE and token display are denied outright.
 - Commits and PRs carry no Claude attribution lines (no `Co-Authored-By`, no "Generated with" footer).
+- Branches: one short-lived branch per task from `main` (`feat/…`, `fix/…`, `docs/…`), PR into protected `main`, squash merge; no long-lived `dev`.
 
 ## Conventions
 - Python 3.11+, type hints, small functions, no framework until the CLI prototype has been tested with real people.
