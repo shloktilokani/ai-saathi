@@ -1,0 +1,23 @@
+# Changelog
+
+All notable changes to this project are recorded here.
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follow `pyproject.toml`.
+
+## [Unreleased]
+
+## [0.1.0] – 2026-12-01 — Initial setup
+
+### Added
+- Concept docs (`docs/`), task taxonomy, conversation flow, roadmap and decisions log.
+- System prompt v0 (`prompts/system_prompt.md`) with curated worked-example injection.
+- First curated role: Junior Software Developer (`content/roles/`).
+- CLI chat loop (`python -m ai_helper.cli`, or `ai-helper`).
+- Eval runner (`python -m ai_helper.evals`) writing transcripts to `evals/runs/`.
+- Tests for content structure and eval cases; ruff lint config.
+- Engineering skills library (35 skills) installed from Claude_Skills via `skillpack`.
+- Claude Code settings: secrets deny, read-only git, skill routing/drift hooks, project-memory hooks.
+- Slash commands `/new-role`, `/review-prompt`, `/run-evals`.
+- `.ai/` project memory, `.env.example`, `.gitignore`, `.gitattributes`, CI workflow files.
+- GitHub controls: tiered agent permissions for `git`/`gh` (read-only allowed, writes ask,
+  irreversible operations denied); workflows pinned to action commit SHAs; Dependabot;
+  PR template; CODEOWNERS.

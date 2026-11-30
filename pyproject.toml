@@ -1,0 +1,31 @@
+[project]
+name = "ai-helper"
+version = "0.1.0"
+description = "Interactive chatbot teaching practical AI literacy as a support tool, not a replacement"
+requires-python = ">=3.11"
+dependencies = ["anthropic>=0.40", "python-dotenv>=1.0", "pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6"]
+
+[project.scripts]
+ai-helper = "ai_helper.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# Minimal ruff setup: defaults plus import sorting, pyupgrade and bugbear.
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = [".claude"]  # vendored from Claude_Skills via skillpack; not edited here
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

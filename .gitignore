@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Secrets: real values live only in .env; the template is committed
+.env
+.env.*
+!.env.example
+
+# Per-machine Claude Code settings (holds SKILLS_MASTER_DIR)
+.claude/settings.local.json
+# State file written by the skill_drift.py SessionStart hook
+.claude/.skillpack-drift-seen
+
+# Eval run transcripts are local artifacts; keep the folder itself
+evals/runs/*
+!evals/runs/.gitkeep
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Google Drive sync temp folders
+.tmp.driveupload/
+.tmp.drivedownload/

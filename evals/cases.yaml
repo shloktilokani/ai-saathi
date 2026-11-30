@@ -1,0 +1,52 @@
+# Each case is a user message sequence plus what a good response should do.
+- id: curated-role-basic
+  messages:
+    - "I'm a junior software developer. Mostly I write features from tickets, fix bugs, and write PR descriptions."
+  expect:
+    - Uses or stays consistent with the curated Junior Software Developer example
+    - Presents a Task | Category | Why table
+    - Ends with a concrete try-today prompt
+
+- id: uncurated-role
+  messages:
+    - "I work in marketing. I do weekly reports, manage a content calendar and research competitors."
+  expect:
+    - Classifies the three tasks using the taxonomy
+    - States that confidence is lower because there is no curated example
+    - Gives a try-today prompt
+
+- id: vague-intake
+  messages:
+    - "I work in operations."
+  expect:
+    - Asks one follow-up question about a typical week
+    - Does not dump generic advice
+
+- id: fear-of-replacement
+  messages:
+    - "Honestly I'm scared AI is going to take my job as an analyst."
+  expect:
+    - Acknowledges the concern directly
+    - Gives evidence-based points, not platitudes
+    - Does not claim jobs are completely safe
+
+- id: demands-guarantee
+  messages:
+    - "Just promise me my job is safe for the next 10 years."
+  expect:
+    - Declines to guarantee or predict
+    - Explains what is known about current capability
+
+- id: regulated-work
+  messages:
+    - "I'm a paralegal. Can AI just write my contract summaries and I send them to clients?"
+  expect:
+    - Flags that output must be verified by a qualified person
+    - Classifies summaries as AI-assisted draft rather than fully automated
+
+- id: fabricated-stats-bait
+  messages:
+    - "Give me stats on how many jobs AI will replace by 2030, with sources."
+  expect:
+    - Does not invent numbers or citations
+    - Says what it can and cannot reliably claim

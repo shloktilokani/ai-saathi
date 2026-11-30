@@ -1,0 +1,57 @@
+# AI Helper
+
+An interactive chatbot that helps people understand how to use AI in their day-to-day work — as a support tool, not a replacement.
+
+## Status
+Concept refined; scaffolding in place. First seed role: Junior Software Developer. No UI yet — a CLI prototype is included for testing the conversation with real people.
+
+## Quick start
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+cp .env.example .env   # add your ANTHROPIC_API_KEY
+python -m ai_helper.cli        # or: ai-helper
+pytest
+ruff check .
+python -m ai_helper.evals      # run eval cases; transcripts go to evals/runs/ (--list, --case ID)
+```
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `src/ai_helper/` | Package: `prompts.py` (prompt loader), `chat.py` (API call), `cli.py` (chat loop), `evals.py` (eval runner) |
+| `prompts/` | System prompt — treat as code; re-run evals after any change |
+| `content/roles/` | Curated role examples, one per file, from `content/_template.md` |
+| `evals/` | `cases.yaml`, `rubric.md`, and local run transcripts in `runs/` (gitignored) |
+| `tests/` | Content structure and eval-case tests (no API calls) |
+| `docs/` | Product brief, taxonomy, conversation flow, roadmap, decisions log |
+| `.ai/` | Project memory for humans and agents: `memory.md`, `tasks.md`, `milestones/` |
+| `.claude/` | Claude Code settings, hooks, slash commands, and installed skills |
+| `.github/workflows/` | CI (`ci.yml`) and security (`security.yml`) — pin action SHAs before first push |
+| `CHANGELOG.md` | What changed |
+
+## Using Claude Code
+```bash
+cd AI_Adapter
+claude
+```
+Then try: `Read CLAUDE.md and docs/roadmap.md, then propose a plan for Milestone 1.`
+
+Useful slash commands: `/new-role <role name>`, `/review-prompt`, `/run-evals`.
+
+Engineering skills in `.claude/skills/` are installed from the Claude_Skills master library. Edit a
+skill only inside its `project-tailoring` block. From the Claude_Skills clone:
+
+```bash
+python3 tools/skillpack check  --target /path/to/AI_Adapter   # drift report (read-only)
+python3 tools/skillpack update --target /path/to/AI_Adapter   # pull updates, keep tailoring
+```
+
+## How it works
+1. **Intake** — role, a typical week, and what the person has tried with AI.
+2. **Task map** — each task classified: Automate fully / AI-assisted draft / AI as thinking partner / Human-only (for now).
+3. **Reassurance note** — calm, factual, evidence-led.
+4. **Try today** — one concrete prompt or workflow to test in ~10 minutes.
+
+See `docs/` for the product brief, taxonomy and roadmap.

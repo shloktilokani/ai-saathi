@@ -1,0 +1,34 @@
+# Project memory
+
+Append dated entries; supersede old ones explicitly rather than rewriting them.
+
+## 2026-12-01 — Initial setup
+- Engineering skills come from the Claude_Skills master (`/Users/shloktilokani/Projects/Claude_Skills`)
+  via `python3 tools/skillpack install|check|update --target <this repo>`. A curated 35-skill subset
+  is installed and remembered in `.claude/skills/.skillpack-manifest.json`; excluded on purpose:
+  GCP, database, frontend/mobile, ops/SRE, data/ML-ops. Project facts go only in tailoring blocks
+  (see `_orchestrator`'s block). Never edit a skill outside its tailoring block.
+- The user does all git and GitHub work. Agent git is read-only by `.claude/settings.json`. The repo
+  was `git init`-ed locally with no commits and no remote.
+- `ANTHROPIC_API_KEY` lives in `.env`, which agents are denied from reading. Tests make no API calls.
+- Evals: `python -m ai_helper.evals` writes transcripts to `evals/runs/<UTC timestamp>/`, which is
+  gitignored; scoring against `evals/rubric.md` is done afterwards (`/run-evals`).
+- `prompts.py` finds `prompts/` and `content/` relative to the source tree (`parents[2]`), so the
+  package must be installed editable (`pip install -e`). A non-editable install would not find them.
+- Gotcha: a permission deny rule `Read(.env.*)` also matches `.env.example` and beats any allow
+  rule. Deny explicit variants (`.env.local`, `.env.production`, ...) instead.
+- Package name is `ai_helper`; folder is `AI_Adapter`. Rename left undecided.
+
+## 2026-12-01 — GitHub controls (supersedes "agent git is read-only" above)
+- Agent git/gh access is now tiered: read-only allowed; all writes ask (local ones too); irreversible
+  operations and token display denied. Rules live in `.claude/settings.json`; summary in the
+  `github-operations` tailoring block.
+- Attribution policy: no Claude attribution in commits or PRs (user decision).
+- Gotchas: `ask` beats `allow`, so a catch-all `ask: Bash(gh *)` would also prompt read-only
+  commands. Unlisted commands in auto mode may run without a prompt, so writes are listed explicitly.
+  `git branch <name>` and `git config <key> <value>` are not listed (patterns would also catch the
+  read-only forms); create branches with `git switch -c`, which asks.
+- GitHub repo: `shloktilokani/ai-saathi` (public). "AI Saathi" (AI साथी, "AI companion") was chosen
+  by the user for the repo; the product/package name `ai_helper` is unchanged for now.
+- `main` protection: PR required with 0 approvals (a solo owner cannot approve their own PR),
+  required status checks, linear history, no force-push or deletion, enforced for admins.
