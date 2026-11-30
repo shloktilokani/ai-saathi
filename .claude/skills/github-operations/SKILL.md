@@ -86,4 +86,8 @@ Before applying any convention, inspect the actual repository state rather than 
   `filter-branch`/`filter-repo`, `gh repo delete`, `gh api` DELETE, `gh auth token`/`--show-token`.
   Run one command per shell call so each prompt shows exactly one action.
 - **Commit convention:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `test:`).
+- **Branch flow:** work on long-lived `dev`; open `dev` → `main` PRs and merge them with **rebase
+  merge** (squash would make `dev` and `main` diverge). Merged branches are not auto-deleted
+  (`delete_branch_on_merge` is off) so `dev` survives merges. After a merge: `git switch dev`,
+  `git pull --rebase origin main`.
 <!-- project-tailoring:end -->

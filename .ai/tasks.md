@@ -3,7 +3,8 @@
 Living status — update in place. Roadmap context: `docs/roadmap.md`.
 
 ## In flight
-- GitHub setup: first commit → create repo → push `main` → protect `main`.
+- (none) — GitHub setup finished 2026-12-01: `shloktilokani/ai-saathi`, `main` protected.
+  From now on every change goes through a branch (`git switch -c …`) and a PR.
 
 ## Next
 - Review tone and structure of the Junior Software Developer example (Milestone 0).
