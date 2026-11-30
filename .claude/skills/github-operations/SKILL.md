@@ -86,8 +86,11 @@ Before applying any convention, inspect the actual repository state rather than 
   `filter-branch`/`filter-repo`, `gh repo delete`, `gh api` DELETE, `gh auth token`/`--show-token`.
   Run one command per shell call so each prompt shows exactly one action.
 - **Commit convention:** Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `test:`).
-- **Branch flow:** work on long-lived `dev`; open `dev` → `main` PRs and merge them with **rebase
-  merge** (squash would make `dev` and `main` diverge). Merged branches are not auto-deleted
-  (`delete_branch_on_merge` is off) so `dev` survives merges. After a merge: `git switch dev`,
-  `git pull --rebase origin main`.
+- **Branch flow (GitHub flow, short-lived branches):** branch from an up-to-date `main` per task
+  (`git switch main`, `git pull --ff-only`, `git switch -c <type>/<short-name>`, e.g.
+  `feat/new-role-analyst`, `fix/eval-runner-path`, `docs/...`), open a PR to `main`, merge with
+  **squash merge** (one commit per PR); GitHub auto-deletes the merged branch. Delete the local
+  branch with `git branch -D` (squash gives new commit IDs, so `-d` refuses).
+  No long-lived `dev`: GitHub's squash *and* rebase merges both create new commit IDs, so a
+  long-lived branch drifts from `main` and needs a force-push to realign (denied here).
 <!-- project-tailoring:end -->
