@@ -32,3 +32,9 @@ Append dated entries; supersede old ones explicitly rather than rewriting them.
   by the user for the repo; the product/package name `ai_helper` is unchanged for now.
 - `main` protection: PR required with 0 approvals (a solo owner cannot approve their own PR),
   required status checks, linear history, no force-push or deletion, enforced for admins.
+- Repo security (2026-12-01): secret scanning and repo-level push protection were already on by
+  default (free for public repos); private vulnerability reporting enabled. Paid GitHub Secret
+  Protection / Code Security are not used (they need a Team or Enterprise plan).
+- Local development happens on `dev`; changes reach the protected `main` only through a PR.
+- Branch flow: `dev` → `main` PRs use rebase merge; auto-delete of merged branches is off so `dev`
+  is kept. Details in the `github-operations` tailoring block.
