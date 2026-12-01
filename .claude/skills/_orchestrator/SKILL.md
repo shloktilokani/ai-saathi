@@ -419,11 +419,12 @@ requirements.
 <!-- project-tailoring:begin -->
 ## Project tailoring
 
-**Project:** AI Saathi — interactive CLI chatbot (Claude API) that teaches practical AI literacy:
+**Project:** AI Saathi — interactive chatbot (local Ollama model) that teaches practical AI literacy:
 AI as a support tool, not a replacement. Product rules live in `CLAUDE.md`; read it first.
 
 - **Stack:** Python 3.11+, `src/` layout, package `ai_saathi`, setuptools via `pyproject.toml`,
-  `anthropic` SDK, `python-dotenv`, `pyyaml`. Tests: `pytest`. Lint: `ruff check .`.
+  `ollama` client (local model, default `gemma4:12b`), `python-dotenv`, `pyyaml`.
+  Tests: `pytest`. Lint: `ruff check .`. Compare models with `python -m ai_saathi.evals --model X`.
 - **Prompts are code.** Any change to `prompts/` or `content/roles/` must be followed by an eval run
   (`python -m ai_saathi.evals`, scored against `evals/rubric.md`) — route `prompt-and-context-design`
   and `llm-model-evaluation` for these changes.
@@ -432,8 +433,9 @@ AI as a support tool, not a replacement. Product rules live in `CLAUDE.md`; read
 - **Git/GitHub:** three tiers in `.claude/settings.json` — read-only `git`/`gh` allowed; every
   write (local or remote, all `gh api`) asks the user; irreversible ops and token display denied.
   Route `github-operations` for any of it; its tailoring block holds the attribution policy.
-- **Secrets:** `ANTHROPIC_API_KEY` lives in `.env` (gitignored, agent-denied). Only `.env.example` is
-  readable.
+- **Privacy:** the model runs locally (Ollama); no API key, and conversations never leave the
+  machine. `.env` (optional settings) stays gitignored and agent-denied; `.env.example` is readable.
+  Test conversations with real people are personal data: save them only with consent, locally.
 - **Project memory:** `.ai/memory.md`, `.ai/tasks.md`, `.ai/milestones/` (`documentation-maintainer`).
 - **Checked and left out on purpose:** GCP, database, frontend/mobile, ops/SRE, data/ML-ops skills —
   no such surface exists yet. Re-add with `skillpack install --skills <name>` when one appears

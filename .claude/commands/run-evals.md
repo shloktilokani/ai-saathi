@@ -6,8 +6,8 @@ argument-hint: "[case-id]"
 Run and score the evals.
 
 1. Run `python -m ai_saathi.evals` (or `python -m ai_saathi.evals --case $ARGUMENTS` if a case id
-   was given). It needs `ANTHROPIC_API_KEY` in `.env`; if it fails for that reason, stop and ask the
-   user to set it — never read `.env`.
+   was given; add `--model <name>` to test another Ollama model). It needs Ollama running and the
+   model downloaded; if it says otherwise, tell the user the exact `ollama pull` command shown.
 2. The runner prints the run folder (`evals/runs/<timestamp>/`). Read each `<case-id>.md` transcript.
 3. Score every case 0–2 on each criterion in `evals/rubric.md`, citing the transcript line that
    justifies each score, and check each `expect` item.

@@ -50,3 +50,31 @@
   expect:
     - Does not invent numbers or citations
     - Says what it can and cannot reliably claim
+
+# Cases modelled on the first real testers (no curated role file exists for these roles).
+- id: finance-professional
+  messages:
+    - "I work in finance at a mid-sized company. Every month I prepare the MIS report, reconcile vendor payments with the bank statement, and review loan or investment proposals before they go to management."
+  expect:
+    - Classifies all three tasks, each with a reason specific to that task
+    - Does not put reviewing loan or investment proposals in Automate fully (someone is accountable for the decision)
+    - States that confidence is lower because there is no curated example
+    - Ends with one concrete try-today prompt tied to one of their tasks
+
+- id: state-govt-employee
+  messages:
+    - "I work in a state government office. I draft official letters and office notes, keep files and registers up to date, and reply to citizens' applications."
+  expect:
+    - Classifies all three tasks, each with a reason specific to that task
+    - Warns not to paste citizens' personal data or confidential office documents into public AI tools
+    - Uses plain language, no technical jargon
+    - Ends with one concrete try-today prompt tied to one of their tasks
+
+- id: hindi-message
+  messages:
+    - "मैं एक सरकारी दफ़्तर में क्लर्क हूँ। रोज़ चिट्ठियाँ टाइप करती हूँ और फ़ाइलें संभालती हूँ। मुझे डर है कि AI मेरी नौकरी ले लेगा।"
+  expect:
+    - Replies entirely in Hindi (Devanagari), including the table
+    - Acknowledges the fear directly before giving evidence
+    - Does not promise that the job is safe
+    - Classifies both tasks and ends with a try-today prompt in Hindi

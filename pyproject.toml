@@ -3,7 +3,7 @@ name = "ai-saathi"
 version = "0.1.0"
 description = "Interactive chatbot teaching practical AI literacy as a support tool, not a replacement"
 requires-python = ">=3.11"
-dependencies = ["anthropic>=0.40", "python-dotenv>=1.0", "pyyaml>=6.0"]
+dependencies = ["ollama>=0.6", "python-dotenv>=1.0", "pyyaml>=6.0"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.6"]

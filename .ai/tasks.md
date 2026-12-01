@@ -15,5 +15,4 @@ Living status — update in place. Roadmap context: `docs/roadmap.md`.
 - Test the CLI with 5–10 real people (Milestone 1).
 
 ## Blocked / waiting on the user
-- Create `.env` from `.env.example` with `ANTHROPIC_API_KEY` (needed for CLI and evals).
-  If `.env` sets `AI_HELPER_MODEL`, rename it to `AI_SAATHI_MODEL`.
+- Plug the laptop in for model comparison runs (on battery they are slower and drain it).
