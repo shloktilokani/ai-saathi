@@ -1,9 +1,9 @@
 """Run the eval cases against the current system prompt and save transcripts for scoring.
 
 Usage:
-    python -m ai_helper.evals            # run every case
-    python -m ai_helper.evals --case ID  # run one case
-    python -m ai_helper.evals --list     # list case ids (no API calls)
+    python -m ai_saathi.evals            # run every case
+    python -m ai_saathi.evals --case ID  # run one case
+    python -m ai_saathi.evals --list     # list case ids (no API calls)
 
 Each run writes evals/runs/<UTC timestamp>/<case-id>.md with the transcript, the case's
 expectations and an empty score table from evals/rubric.md. Scoring is done afterwards
@@ -53,7 +53,7 @@ def rubric_criteria(path: Path = RUBRIC_FILE) -> list[str]:
 def render_transcript(case: dict, history: list[dict], model: str, criteria: list[str]) -> str:
     lines = [f"# Eval: {case['id']}", "", f"Model: `{model}`", "", "## Transcript", ""]
     for turn in history:
-        speaker = "User" if turn["role"] == "user" else "AI Helper"
+        speaker = "User" if turn["role"] == "user" else "AI Saathi"
         lines += [f"**{speaker}:**", "", turn["content"].strip(), ""]
     lines += ["## Expectations", ""]
     lines += [f"- [ ] {item}" for item in case["expect"]]

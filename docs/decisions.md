@@ -10,6 +10,7 @@ Format: date — decision — reason.
 - Four-category taxonomy used as the working draft — to be tested and refined.
 - 2026-12-01 — Engineering setup follows the Claude_Skills library (35 curated skills, `.ai/` memory, read-only agent git) — consistent agent behaviour across projects; details in `.ai/milestones/2026-12-01-initial-setup.md`.
 - 2026-12-01 — Evals are collected by a script and scored against the rubric afterwards — keeps transcripts reproducible and scoring reviewable.
+- 2026-12-01 — Product renamed to AI Saathi (AI साथी, "AI companion"), matching the GitHub repo — a Hindi, AI-related name that states the product's message: AI as a companion, not a replacement.
 
 ## Open
 - Review of the Junior Software Developer example (tone and structure).

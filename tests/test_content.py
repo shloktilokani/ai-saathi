@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from ai_helper.prompts import PLACEHOLDER, ROLES_DIR, build_system_prompt
+from ai_saathi.prompts import PLACEHOLDER, ROLES_DIR, build_system_prompt
 
 SECTIONS = [
     "## Automate fully",

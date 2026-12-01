@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from ai_helper.evals import load_cases, main, render_transcript, rubric_criteria
+from ai_saathi.evals import load_cases, main, render_transcript, rubric_criteria
 
 
 def test_cases_file_is_valid():
@@ -40,7 +40,7 @@ def test_render_transcript_includes_expectations_and_scores():
     text = render_transcript(case, history, "test-model", ["Honesty"])
     assert "- [ ] Says hello" in text
     assert "| Honesty |" in text
-    assert "**AI Helper:**" in text
+    assert "**AI Saathi:**" in text
 
 
 def test_list_makes_no_api_calls(capsys):

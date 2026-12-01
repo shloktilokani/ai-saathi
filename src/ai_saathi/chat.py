@@ -8,8 +8,8 @@ MAX_TOKENS = 1500
 
 
 def get_model() -> str:
-    """Model from AI_HELPER_MODEL, falling back to the default when unset or empty."""
-    return os.getenv("AI_HELPER_MODEL") or DEFAULT_MODEL
+    """Model from AI_SAATHI_MODEL, falling back to the default when unset or empty."""
+    return os.getenv("AI_SAATHI_MODEL") or DEFAULT_MODEL
 
 
 def send(client: Anthropic, model: str, system: str, history: list[dict]) -> str:
