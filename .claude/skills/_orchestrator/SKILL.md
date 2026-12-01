@@ -419,13 +419,13 @@ requirements.
 <!-- project-tailoring:begin -->
 ## Project tailoring
 
-**Project:** AI Helper — interactive CLI chatbot (Claude API) that teaches practical AI literacy:
+**Project:** AI Saathi — interactive CLI chatbot (Claude API) that teaches practical AI literacy:
 AI as a support tool, not a replacement. Product rules live in `CLAUDE.md`; read it first.
 
-- **Stack:** Python 3.11+, `src/` layout, package `ai_helper`, setuptools via `pyproject.toml`,
+- **Stack:** Python 3.11+, `src/` layout, package `ai_saathi`, setuptools via `pyproject.toml`,
   `anthropic` SDK, `python-dotenv`, `pyyaml`. Tests: `pytest`. Lint: `ruff check .`.
 - **Prompts are code.** Any change to `prompts/` or `content/roles/` must be followed by an eval run
-  (`python -m ai_helper.evals`, scored against `evals/rubric.md`) — route `prompt-and-context-design`
+  (`python -m ai_saathi.evals`, scored against `evals/rubric.md`) — route `prompt-and-context-design`
   and `llm-model-evaluation` for these changes.
 - **Content contract:** every `content/roles/*.md` has all four taxonomy sections plus
   "Reassurance note" and "Try today"; `tests/test_content.py` enforces it.

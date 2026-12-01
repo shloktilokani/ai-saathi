@@ -46,3 +46,11 @@ Append dated entries; supersede old ones explicitly rather than rewriting them.
   from `main` immediately after PR #1 and could only be realigned with a force-push, which is denied.
 - Gotcha: `git fetch origin main:main` matches the allowed `git fetch*` rule but writes the local
   `main` ref; use `git switch main` + `git pull --ff-only` (both ask) instead.
+
+## 2026-12-01 — Renamed to AI Saathi (supersedes the `ai_helper` names above)
+- Product/bot: AI Saathi. Package `ai_saathi` (`src/ai_saathi/`), distribution and command
+  `ai-saathi`, env var `AI_SAATHI_MODEL`. Evals: `python -m ai_saathi.evals`.
+- Earlier entries, the 0.1.0 changelog entry and the initial-setup milestone keep the old names on
+  purpose (they are history). Local folder is still `AI_Adapter`; a fresh clone is `ai-saathi`.
+- After renaming a package in an editable install: `pip uninstall ai-helper`, delete the stale
+  `src/ai_helper.egg-info`, then `pip install -e ".[dev]"`.

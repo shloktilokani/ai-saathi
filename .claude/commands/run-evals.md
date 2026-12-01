@@ -5,7 +5,7 @@ argument-hint: "[case-id]"
 
 Run and score the evals.
 
-1. Run `python -m ai_helper.evals` (or `python -m ai_helper.evals --case $ARGUMENTS` if a case id
+1. Run `python -m ai_saathi.evals` (or `python -m ai_saathi.evals --case $ARGUMENTS` if a case id
    was given). It needs `ANTHROPIC_API_KEY` in `.env`; if it fails for that reason, stop and ask the
    user to set it — never read `.env`.
 2. The runner prints the run folder (`evals/runs/<timestamp>/`). Read each `<case-id>.md` transcript.

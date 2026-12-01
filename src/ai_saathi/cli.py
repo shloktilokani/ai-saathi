@@ -13,7 +13,7 @@ def main() -> None:
     system = build_system_prompt()
     history: list[dict] = []
 
-    print("AI Helper — tell me about your work. Type 'quit' to exit.\n")
+    print("AI Saathi — tell me about your work. Type 'quit' to exit.\n")
     while True:
         try:
             user = input("You: ").strip()
@@ -27,7 +27,7 @@ def main() -> None:
         history.append({"role": "user", "content": user})
         text = send(client, model, system, history)
         history.append({"role": "assistant", "content": text})
-        print(f"\nAI Helper: {text}\n")
+        print(f"\nAI Saathi: {text}\n")
 
 
 if __name__ == "__main__":

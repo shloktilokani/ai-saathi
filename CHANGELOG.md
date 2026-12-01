@@ -5,6 +5,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Changed
+- Renamed the product to **AI Saathi** (AI साथी, "AI companion"): package `ai_helper` → `ai_saathi`,
+  distribution and command `ai-helper` → `ai-saathi`, env var `AI_HELPER_MODEL` → `AI_SAATHI_MODEL`.
+  The bot now introduces itself as AI Saathi (system prompt, CLI, eval transcripts).
+- README: name meaning, clone steps, contributing workflow.
+
 ## [0.1.0] – 2026-12-01 — Initial setup
 
 ### Added

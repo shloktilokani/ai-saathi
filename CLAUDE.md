@@ -1,4 +1,4 @@
-# AI Helper — Claude Code project guide
+# AI Saathi — Claude Code project guide
 
 ## What this is
 An interactive chatbot that helps people (primarily early-career professionals) understand how to use AI in their day-to-day work. Core message: **AI is a support tool, not a replacement.** The bot takes a person's real tasks, classifies them by automation potential, and gives them something concrete to try today.
@@ -36,7 +36,7 @@ Intake (3–4 questions max) → personalised task map → reassurance note → 
 ## Repo layout
 - `prompts/` — system prompt and prompt fragments (versioned in git; treat as code)
 - `content/roles/` — curated role examples, one file each, based on `content/_template.md`
-- `src/ai_helper/` — Python package: `prompts.py` (loader), `chat.py` (single API call), `cli.py` (chat loop), `evals.py` (eval runner)
+- `src/ai_saathi/` — Python package: `prompts.py` (loader), `chat.py` (single API call), `cli.py` (chat loop), `evals.py` (eval runner)
 - `evals/` — test conversations, the scoring rubric, and gitignored run transcripts in `evals/runs/`
 - `tests/` — structural tests for content, prompts and eval cases (no API calls)
 - `docs/` — product brief, taxonomy, conversation flow, roadmap, decisions log
@@ -47,10 +47,10 @@ Intake (3–4 questions max) → personalised task map → reassurance note → 
 
 ## Commands
 - Install: `pip install -e ".[dev]"` (editable install is required: `prompts.py` reads `prompts/` and `content/` from the repo)
-- Run chat CLI: `python -m ai_helper.cli` (or `ai-helper`)
+- Run chat CLI: `python -m ai_saathi.cli` (or `ai-saathi`)
 - Tests: `pytest`
 - Lint: `ruff check .`
-- Evals: `python -m ai_helper.evals` (`--list`, `--case ID`); score with `/run-evals`
+- Evals: `python -m ai_saathi.evals` (`--list`, `--case ID`); score with `/run-evals`
 - Env: copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Never read or commit `.env`.
 - Git/GitHub permissions (`.claude/settings.json`): read-only `git`/`gh` commands run freely; every command that changes anything (local or remote, including all `gh api`) asks the user first; force-push, `reset --hard`, `git clean`, history rewrites, `gh repo delete`, `gh api` DELETE and token display are denied outright.
 - Commits and PRs carry no Claude attribution lines (no `Co-Authored-By`, no "Generated with" footer).
