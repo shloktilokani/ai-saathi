@@ -6,6 +6,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 ## [Unreleased]
 
 ### Changed
+- Runs on a local Ollama model instead of the Claude API (`ollama` client replaces `anthropic`).
+  No API key needed; default model `gemma4:12b` (`AI_SAATHI_MODEL` to change). The CLI streams replies.
+- The bot replies in the user's language (English, Hindi or Hinglish).
+
+### Added
+- `python -m ai_saathi.evals --model <name>` to compare models; transcripts record reply speed.
+- Eval cases for a finance professional, a state government employee and a message in Hindi.
+
+### Changed
 - Renamed the product to **AI Saathi** (AI साथी, "AI companion"): package `ai_helper` → `ai_saathi`,
   distribution and command `ai-helper` → `ai-saathi`, env var `AI_HELPER_MODEL` → `AI_SAATHI_MODEL`.
   The bot now introduces itself as AI Saathi (system prompt, CLI, eval transcripts).

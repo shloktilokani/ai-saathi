@@ -54,3 +54,15 @@ Append dated entries; supersede old ones explicitly rather than rewriting them.
   purpose (they are history). Local folder is still `AI_Adapter`; a fresh clone is `ai-saathi`.
 - After renaming a package in an editable install: `pip uninstall ai-helper`, delete the stale
   `src/ai_helper.egg-info`, then `pip install -e ".[dev]"`.
+
+## 2026-12-01 — Local model (supersedes the Claude API / ANTHROPIC_API_KEY notes above)
+- Model runs locally via Ollama (`ollama` Python client, `chat.py` only). No API key. `think=False`
+  on every request (safe even for models without a thinking mode, verified on llama3.2);
+  `num_ctx=16384` because Ollama's default context is smaller than a full conversation.
+- Laptop: Apple M5 Pro, 24 GB unified memory, 16-core GPU. macOS lets the GPU use ~16 GB, so
+  models over ~14 GB download size (gemma4:26b/31b, qwen3.8:27b, qwen3:30b) don't fit.
+  Measured: qwen3:8b ~29 tok/s output, ~620 tok/s prompt; system prompt ~1k tokens.
+- First testers: user's father (finance) and mother (state government employee); goal is real
+  adoption. Bot replies in the user's language. UI: local FastAPI web app
+  (Gradio dropped; see `docs/decisions.md`). Full v1 plan: guided start, summary card, feedback,
+  review page, real model last.

@@ -36,7 +36,7 @@ Intake (3–4 questions max) → personalised task map → reassurance note → 
 ## Repo layout
 - `prompts/` — system prompt and prompt fragments (versioned in git; treat as code)
 - `content/roles/` — curated role examples, one file each, based on `content/_template.md`
-- `src/ai_saathi/` — Python package: `prompts.py` (loader), `chat.py` (single API call), `cli.py` (chat loop), `evals.py` (eval runner)
+- `src/ai_saathi/` — Python package: `prompts.py` (loader), `chat.py` (the only place that calls the local Ollama model), `cli.py` (chat loop), `evals.py` (eval runner)
 - `evals/` — test conversations, the scoring rubric, and gitignored run transcripts in `evals/runs/`
 - `tests/` — structural tests for content, prompts and eval cases (no API calls)
 - `docs/` — product brief, taxonomy, conversation flow, roadmap, decisions log
@@ -51,13 +51,15 @@ Intake (3–4 questions max) → personalised task map → reassurance note → 
 - Tests: `pytest`
 - Lint: `ruff check .`
 - Evals: `python -m ai_saathi.evals` (`--list`, `--case ID`); score with `/run-evals`
-- Env: copy `.env.example` to `.env` and set `ANTHROPIC_API_KEY`. Never read or commit `.env`.
+- Model: a local Ollama model (default `gemma4:12b`; `ollama pull <model>` first). Optional `.env` (from `.env.example`) sets `AI_SAATHI_MODEL` / `OLLAMA_HOST`. Never read or commit `.env`.
+- Compare models: `python -m ai_saathi.evals --model <name>`.
 - Git/GitHub permissions (`.claude/settings.json`): read-only `git`/`gh` commands run freely; every command that changes anything (local or remote, including all `gh api`) asks the user first; force-push, `reset --hard`, `git clean`, history rewrites, `gh repo delete`, `gh api` DELETE and token display are denied outright.
 - Commits and PRs carry no Claude attribution lines (no `Co-Authored-By`, no "Generated with" footer).
 - Branches: one short-lived branch per task from `main` (`feat/…`, `fix/…`, `docs/…`), PR into protected `main`, squash merge; no long-lived `dev`.
 
 ## Conventions
-- Python 3.11+, type hints, small functions, no framework until the CLI prototype has been tested with real people.
+- Python 3.11+, type hints, small functions. Web UI: a small FastAPI app with hand-written HTML/CSS/JS, no build step and no external CDNs (decided 2026-12-01 for testing with real people). Bound to 127.0.0.1 only.
+- The bot replies in the user's language (English, Hindi or Hinglish); keep the four categories identical in every language.
 - Any change to `prompts/` must be followed by a run of the eval cases in `evals/` (see `/run-evals`).
 - Content files must contain all four taxonomy sections; `pytest` enforces this.
 - Record meaningful product decisions in `docs/decisions.md` (short ADR style).

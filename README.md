@@ -12,12 +12,17 @@ Concept refined; scaffolding in place. First seed role: Junior Software Develope
 git clone https://github.com/shloktilokani/ai-saathi.git && cd ai-saathi
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env   # add your ANTHROPIC_API_KEY
+ollama pull gemma4:12b         # the local model (install Ollama first: https://ollama.com)
 python -m ai_saathi.cli        # or: ai-saathi
 pytest
 ruff check .
 python -m ai_saathi.evals      # run eval cases; transcripts go to evals/runs/ (--list, --case ID)
 ```
+
+AI Saathi runs entirely on your machine with a local [Ollama](https://ollama.com) model: no API key,
+no cost per message, and conversations never leave the laptop. To use a different model, copy
+`.env.example` to `.env` and set `AI_SAATHI_MODEL`. It replies in the language you write in
+(English, Hindi or Hinglish).
 
 ## How it works
 1. **Intake** — role, a typical week, and what the person has tried with AI.
