@@ -14,20 +14,67 @@
       <h1>AI Saathi</h1>
       <p class="tagline">Your companion for using AI at work, as a support, not a replacement.</p>
     </div>
-    <button type="button" id="restart" class="secondary">Start over</button>
+    <button type="button" id="restart" class="secondary" hidden>Start over</button>
   </header>
 
   <p id="practice" class="notice" hidden>
     Practice mode: replies come from a fake model, not a real AI.
   </p>
 
-  <main id="log" class="log" aria-live="polite" aria-label="Conversation"></main>
+  <!-- Step 1: welcome and consent -->
+  <section id="step-welcome" class="step">
+    <h2>See how AI can help with your work</h2>
+    <ol class="plain">
+      <li>Tell me what you do and which tasks take most of your week.</li>
+      <li>I show which tasks AI can help with, and which stay with you.</li>
+      <li>You get one small thing to try today, in about 10 minutes.</li>
+    </ol>
+    <label class="consent">
+      <input type="checkbox" id="consent">
+      <span>Save this conversation on this laptop so AI Saathi can be improved.
+        <small>Optional. If you leave this unticked, nothing is saved.</small></span>
+    </label>
+    <button type="button" id="begin" class="big">Start</button>
+  </section>
 
+  <!-- Step 2: work area -->
+  <section id="step-field" class="step" hidden>
+    <h2>What kind of work do you do?</h2>
+    <div id="field-choices" class="choices" role="group" aria-label="Work areas"></div>
+    <div id="other-box" class="other" hidden>
+      <label for="other-field">Describe your work in a few words</label>
+      <input type="text" id="other-field" maxlength="200" placeholder="For example: a hospital, a shop, a school">
+      <button type="button" id="other-next">Next</button>
+    </div>
+    <p class="skip"><button type="button" id="skip-to-chat" class="link">I'd rather just type</button></p>
+  </section>
+
+  <!-- Step 3: tasks -->
+  <section id="step-tasks" class="step" hidden>
+    <h2>Which tasks take most of your week?</h2>
+    <p class="hint">Tap all that apply. You can also add your own.</p>
+    <div id="task-choices" class="choices" role="group" aria-label="Example tasks"></div>
+    <label for="own-tasks">Anything else? (one task per line)</label>
+    <textarea id="own-tasks" rows="3" maxlength="2000"></textarea>
+    <p id="tasks-error" class="error-text" role="alert" hidden></p>
+    <div class="row">
+      <button type="button" id="tasks-back" class="secondary">Back</button>
+      <button type="button" id="tasks-next" class="big">Show me how AI can help</button>
+    </div>
+  </section>
+
+  <!-- Step 4: conversation -->
+  <main id="log" class="log" aria-live="polite" aria-label="Conversation" hidden></main>
+  <div id="dock" class="dock" hidden>
+  <div id="suggestions" class="suggestions" hidden>
+    <button type="button" class="chip" data-say="Tell me more about how to do this.">Tell me more</button>
+    <button type="button" class="chip" data-say="Give me another idea I can try today.">Give me another idea to try</button>
+  </div>
   <form id="composer" class="composer">
     <label for="input" class="visually-hidden">Your message</label>
-    <textarea id="input" rows="2" maxlength="4000"
-              placeholder="Tell me about your work…"></textarea>
+    <textarea id="input" rows="2" maxlength="4000" placeholder="Type your message…"></textarea>
     <button type="submit" id="send">Send</button>
   </form>
+  </div>
 </body>
 </html>

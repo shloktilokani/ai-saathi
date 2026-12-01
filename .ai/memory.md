@@ -79,3 +79,18 @@ Append dated entries; supersede old ones explicitly rather than rewriting them.
   (no inline script, no external sources) so all JS lives in `web/static/*.js`; API docs disabled.
 - `web/static/markdown.js` escapes all text before adding markup (tested with node: injected
   script/img/iframe come out as text; tables and Hindi render).
+
+## 2026-12-01 — Guided start, and two front-end gotchas
+- Guided start: `/api/fields` (from `content/fields.yaml`, validated by `fields.load_fields`),
+  `/api/start` composes the first message with `fields.compose_intro` ("I work in X. The tasks
+  that take most of my week are: - …") so the bot can skip intake. Consent is stored on the session
+  (`Session.consent`) for the storage milestone. Don't name a dataclass attribute `field`: it
+  shadows `dataclasses.field` inside the class.
+- Gotcha: the page re-renders markdown on every streamed chunk, so the renderer must handle any
+  prefix. A table header before its divider caused an endless loop (out of memory). Fixed; the
+  test in `tests/test_markdown_js.py` renders every prefix of the fake reply.
+- Gotcha: CSS `display: flex/grid` beats the browser's `[hidden]` rule; `app.css` forces
+  `[hidden] { display: none !important; }`.
+- Browser testing without installing anything: Playwright's cached headless Chromium at
+  `~/Library/Caches/ms-playwright/chromium_headless_shell-1254/…/chrome-headless-shell`, driven by
+  Node 26's built-in WebSocket over the DevTools protocol (no Chrome installed on this Mac).

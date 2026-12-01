@@ -41,6 +41,7 @@ See `docs/` for the product brief, taxonomy and roadmap.
 | `src/ai_saathi/` | Package: `prompts.py` (prompt loader), `chat.py` (local model calls), `model.py` (fake or real model for the web app), `web/` (web app and its page), `cli.py` (terminal chat), `evals.py` (eval runner) |
 | `prompts/` | System prompt — treat as code; re-run evals after any change |
 | `content/roles/` | Curated role examples, one per file, from `content/_template.md` |
+| `content/fields.yaml` | Work areas and example tasks shown on the web app's guided start (edit freely) |
 | `evals/` | `cases.yaml`, `rubric.md`, and local run transcripts in `runs/` (gitignored) |
 | `tests/` | Content structure and eval-case tests (no API calls) |
 | `docs/` | Product brief, taxonomy, conversation flow, roadmap, decisions log |

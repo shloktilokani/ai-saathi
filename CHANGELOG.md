@@ -5,12 +5,20 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 
 ## [Unreleased]
 
+### Fixed
+- Web page froze ("Could not reach AI Saathi") when a reply streamed a table header before its
+  divider line: the markdown renderer looped forever. Now covered by a test that renders every
+  partial reply.
+
 ### Changed
 - Runs on a local Ollama model instead of the Claude API (`ollama` client replaces `anthropic`).
   No API key needed; default model `gemma4:12b` (`AI_SAATHI_MODEL` to change). The CLI streams replies.
 - The bot replies in the user's language (English, Hindi or Hinglish).
 
 ### Added
+- Guided start on the web page: consent checkbox (nothing is saved unless ticked), work-area buttons
+  (finance, government office, software, office roles, or your own words), tap-to-select example
+  tasks from `content/fields.yaml`, and suggested-reply buttons. Typing is always possible.
 - Local web app (`ai-saathi-web`, FastAPI + hand-written page): streamed chat replies, Start over,
   large-text layout. Listens on 127.0.0.1 only; host-header check, strict Content-Security-Policy,
   HttpOnly SameSite cookie, no external scripts.

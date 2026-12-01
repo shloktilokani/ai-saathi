@@ -36,6 +36,7 @@ Intake (3–4 questions max) → personalised task map → reassurance note → 
 ## Repo layout
 - `prompts/` — system prompt and prompt fragments (versioned in git; treat as code)
 - `content/roles/` — curated role examples, one file each, based on `content/_template.md`
+- `content/fields.yaml` — work areas and example tasks for the web app's guided start (`fields.py` validates it and builds the first message)
 - `src/ai_saathi/` — Python package: `prompts.py` (loader), `chat.py` (the only place that calls the local Ollama model), `model.py` (`ChatModel` interface: `FakeModel` for building/tests, `OllamaModel`), `web/` (FastAPI app + `static/` page), `cli.py` (terminal chat), `evals.py` (eval runner)
 - `evals/` — test conversations, the scoring rubric, and gitignored run transcripts in `evals/runs/`
 - `tests/` — structural tests for content, prompts and eval cases (no API calls)

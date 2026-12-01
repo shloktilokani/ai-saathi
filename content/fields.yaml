@@ -1,0 +1,47 @@
+# Work areas offered on the web app's guided start, with example tasks people can tap.
+# Edit freely: no code changes needed. Each field needs a unique id, a label, an `intro` that
+# completes "I work in ..." and 4-8 example tasks. "Other" is added by the app automatically.
+
+- id: finance
+  label: Finance & accounts
+  intro: finance and accounts
+  tasks:
+    - Preparing monthly MIS or financial reports
+    - Reconciling bank statements and ledgers
+    - Processing vendor payments and invoices
+    - Reviewing loan, credit or investment proposals
+    - Preparing for audits and tax filings (GST, TDS)
+    - Answering queries from customers or other departments by email
+
+- id: government
+  label: Government office
+  intro: a government office
+  tasks:
+    - Drafting official letters and office notes
+    - Maintaining files and registers
+    - Replying to citizens' applications and complaints
+    - Preparing reports and data for senior officers
+    - Keeping track of circulars, orders and deadlines
+    - Preparing replies to RTI requests and grievances
+
+- id: software
+  label: Software & IT
+  intro: software and IT
+  tasks:
+    - Writing code for new features
+    - Fixing bugs
+    - Writing pull request descriptions and documentation
+    - Reviewing other people's code
+    - Planning work and estimating tasks
+    - Answering technical questions from users or colleagues
+
+- id: office
+  label: Teaching, sales, HR & admin
+  intro: an office role (teaching, sales, HR or admin)
+  tasks:
+    - Preparing lesson plans or training material
+    - Writing emails and follow-ups to clients
+    - Screening CVs and scheduling interviews
+    - Preparing presentations and reports
+    - Organising meetings and writing minutes
+    - Answering questions from customers, students or staff

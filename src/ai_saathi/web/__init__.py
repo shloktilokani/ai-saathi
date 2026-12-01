@@ -16,6 +16,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from ..chat import ModelUnavailable
+from ..fields import MAX_TASKS, MAX_TEXT, OTHER_ID, compose_intro, load_fields
 from ..model import ChatModel, get_backend
 from ..prompts import build_system_prompt
 
@@ -37,17 +38,30 @@ SECURITY_HEADERS = {
 
 @dataclass
 class Session:
+    consent: bool = False  # saving is allowed only when the person ticked the box (used from M4)
+    work_area: str | None = None  # work area label from the guided start, if used
     history: list[dict] = field(default_factory=list)
+
+
+class SessionIn(BaseModel):
+    consent: bool = False
 
 
 class ChatIn(BaseModel):
     message: str = Field(min_length=1, max_length=MAX_MESSAGE_CHARS)
 
 
+class StartIn(BaseModel):
+    field_id: str = Field(min_length=1, max_length=50)
+    other_field: str = Field(default="", max_length=MAX_TEXT)  # only for field_id "other"
+    tasks: list[str] = Field(default_factory=list, max_length=MAX_TASKS)
+
+
 def create_app(model: ChatModel | None = None) -> FastAPI:
     """Build the app. Tests pass a model; normal use picks it from AI_SAATHI_BACKEND."""
     model = model or get_backend()
     system = build_system_prompt()
+    fields = {f["id"]: f for f in load_fields()}
     sessions: dict[str, Session] = {}
 
     app = FastAPI(title="AI Saathi", docs_url=None, redoc_url=None, openapi_url=None)
@@ -68,24 +82,29 @@ def create_app(model: ChatModel | None = None) -> FastAPI:
     def index() -> FileResponse:
         return FileResponse(STATIC_DIR / "index.html")
 
+    @app.get("/api/fields")
+    def list_fields() -> JSONResponse:
+        """Work areas and example tasks for the guided start."""
+        items = [
+            {"id": f["id"], "label": f["label"], "intro": f["intro"], "tasks": f["tasks"]}
+            for f in fields.values()
+        ]
+        return JSONResponse({"fields": items, "other_id": OTHER_ID})
+
     @app.post("/api/session")
-    def new_session() -> JSONResponse:
+    def new_session(body: SessionIn | None = None) -> JSONResponse:
         """Start a fresh conversation (also used by "Start over")."""
         sid = secrets.token_urlsafe(24)
-        sessions[sid] = Session()
-        response = JSONResponse({"model": model.name, "practice": model.name == "fake"})
+        consent = bool(body and body.consent)
+        sessions[sid] = Session(consent=consent)
+        response = JSONResponse(
+            {"model": model.name, "practice": model.name == "fake", "consent": consent}
+        )
         response.set_cookie(COOKIE, sid, httponly=True, samesite="strict")
         return response
 
-    @app.post("/api/chat", response_model=None)
-    def chat(body: ChatIn, saathi_session: str | None = Cookie(default=None)) -> Response:
-        session = sessions.get(saathi_session or "")
-        if session is None:
-            return JSONResponse({"error": "Please start a new conversation."}, status_code=409)
-        message = body.message.strip()
-        if not message:
-            return JSONResponse({"error": "Please type a message."}, status_code=422)
-
+    def reply(session: Session, message: str) -> Response:
+        """Stream the model's reply to `message`; history is updated only once it completes."""
         history = [*session.history, {"role": "user", "content": message}]
         pieces = model.stream(system, history)
         try:
@@ -101,10 +120,48 @@ def create_app(model: ChatModel | None = None) -> FastAPI:
             for piece in pieces:
                 parts.append(piece)
                 yield piece
-            # Only a complete exchange enters the history.
             session.history = [*history, {"role": "assistant", "content": "".join(parts)}]
 
         return StreamingResponse(body_stream(), media_type="text/plain; charset=utf-8")
+
+    def error(message: str, status: int) -> JSONResponse:
+        return JSONResponse({"error": message}, status_code=status)
+
+    @app.post("/api/start", response_model=None)
+    def guided_start(body: StartIn, saathi_session: str | None = Cookie(default=None)) -> Response:
+        """Turn the guided choices (work area + tasks) into the first message of the chat."""
+        session = sessions.get(saathi_session or "")
+        if session is None:
+            return error("Please start a new conversation.", 409)
+        if session.history:
+            return error("This conversation has already started.", 409)
+        if body.field_id == OTHER_ID:
+            work_area = body.other_field.strip()
+            if not work_area:
+                return error("Please write what kind of work you do.", 422)
+        elif body.field_id in fields:
+            work_area = fields[body.field_id]["intro"]
+        else:
+            return error("Unknown work area.", 422)
+        tasks = [t.strip() for t in body.tasks if t.strip()]
+        if not tasks:
+            return error("Please choose or write at least one task.", 422)
+        if any(len(t) > MAX_TEXT for t in tasks):
+            return error(f"Please keep each task under {MAX_TEXT} characters.", 422)
+        session.work_area = (
+            work_area if body.field_id == OTHER_ID else fields[body.field_id]["label"]
+        )
+        return reply(session, compose_intro(work_area, tasks))
+
+    @app.post("/api/chat", response_model=None)
+    def chat(body: ChatIn, saathi_session: str | None = Cookie(default=None)) -> Response:
+        session = sessions.get(saathi_session or "")
+        if session is None:
+            return error("Please start a new conversation.", 409)
+        message = body.message.strip()
+        if not message:
+            return error("Please type a message.", 422)
+        return reply(session, message)
 
     return app
 
