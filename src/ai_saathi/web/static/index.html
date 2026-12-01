@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Saathi</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/markdown.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>AI Saathi</h1>
+      <p class="tagline">Your companion for using AI at work, as a support, not a replacement.</p>
+    </div>
+    <button type="button" id="restart" class="secondary">Start over</button>
+  </header>
+
+  <p id="practice" class="notice" hidden>
+    Practice mode: replies come from a fake model, not a real AI.
+  </p>
+
+  <main id="log" class="log" aria-live="polite" aria-label="Conversation"></main>
+
+  <form id="composer" class="composer">
+    <label for="input" class="visually-hidden">Your message</label>
+    <textarea id="input" rows="2" maxlength="4000"
+              placeholder="Tell me about your work…"></textarea>
+    <button type="submit" id="send">Send</button>
+  </form>
+</body>
+</html>

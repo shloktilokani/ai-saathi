@@ -36,7 +36,7 @@ Intake (3–4 questions max) → personalised task map → reassurance note → 
 ## Repo layout
 - `prompts/` — system prompt and prompt fragments (versioned in git; treat as code)
 - `content/roles/` — curated role examples, one file each, based on `content/_template.md`
-- `src/ai_saathi/` — Python package: `prompts.py` (loader), `chat.py` (the only place that calls the local Ollama model), `cli.py` (chat loop), `evals.py` (eval runner)
+- `src/ai_saathi/` — Python package: `prompts.py` (loader), `chat.py` (the only place that calls the local Ollama model), `model.py` (`ChatModel` interface: `FakeModel` for building/tests, `OllamaModel`), `web/` (FastAPI app + `static/` page), `cli.py` (terminal chat), `evals.py` (eval runner)
 - `evals/` — test conversations, the scoring rubric, and gitignored run transcripts in `evals/runs/`
 - `tests/` — structural tests for content, prompts and eval cases (no API calls)
 - `docs/` — product brief, taxonomy, conversation flow, roadmap, decisions log
@@ -47,7 +47,8 @@ Intake (3–4 questions max) → personalised task map → reassurance note → 
 
 ## Commands
 - Install: `pip install -e ".[dev]"` (editable install is required: `prompts.py` reads `prompts/` and `content/` from the repo)
-- Run chat CLI: `python -m ai_saathi.cli` (or `ai-saathi`)
+- Run web app: `ai-saathi-web` (http://127.0.0.1:8000; `AI_SAATHI_BACKEND=fake|ollama`, default `fake` until the real model is integrated at the end of v1)
+- Run terminal chat: `python -m ai_saathi.cli` (or `ai-saathi`; always the real model)
 - Tests: `pytest`
 - Lint: `ruff check .`
 - Evals: `python -m ai_saathi.evals` (`--list`, `--case ID`); score with `/run-evals`

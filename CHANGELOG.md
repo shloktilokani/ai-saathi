@@ -11,6 +11,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions follo
 - The bot replies in the user's language (English, Hindi or Hinglish).
 
 ### Added
+- Local web app (`ai-saathi-web`, FastAPI + hand-written page): streamed chat replies, Start over,
+  large-text layout. Listens on 127.0.0.1 only; host-header check, strict Content-Security-Policy,
+  HttpOnly SameSite cookie, no external scripts.
+- `ChatModel` interface with a labelled fake model (practice mode) so features can be built and
+  tested without a model server; `AI_SAATHI_BACKEND=ollama` switches to the real model.
 - `python -m ai_saathi.evals --model <name>` to compare models; transcripts record reply speed.
 - Eval cases for a finance professional, a state government employee and a message in Hindi.
 
