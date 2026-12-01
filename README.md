@@ -12,17 +12,19 @@ Concept refined; scaffolding in place. First seed role: Junior Software Develope
 git clone https://github.com/shloktilokani/ai-saathi.git && cd ai-saathi
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-ollama pull gemma4:12b         # the local model (install Ollama first: https://ollama.com)
-python -m ai_saathi.cli        # or: ai-saathi
+ai-saathi-web                  # opens the chat page at http://127.0.0.1:8000 (practice mode)
 pytest
 ruff check .
 python -m ai_saathi.evals      # run eval cases; transcripts go to evals/runs/ (--list, --case ID)
 ```
 
-AI Saathi runs entirely on your machine with a local [Ollama](https://ollama.com) model: no API key,
-no cost per message, and conversations never leave the laptop. To use a different model, copy
-`.env.example` to `.env` and set `AI_SAATHI_MODEL`. It replies in the language you write in
-(English, Hindi or Hinglish).
+The web app runs only on your own machine (`127.0.0.1`). Until the real model is wired in, it starts
+in **practice mode**: replies come from a fake model and are clearly labelled as such.
+
+To use the real local model ([Ollama](https://ollama.com)): `ollama pull gemma4:12b`, then copy
+`.env.example` to `.env` and set `AI_SAATHI_BACKEND=ollama`. No API key, no cost per message, and
+conversations never leave the laptop. The terminal chat (`ai-saathi`) and the evals always use the
+real model. AI Saathi replies in the language you write in (English, Hindi or Hinglish).
 
 ## How it works
 1. **Intake** — role, a typical week, and what the person has tried with AI.
@@ -36,7 +38,7 @@ See `docs/` for the product brief, taxonomy and roadmap.
 
 | Path | What it is |
 |---|---|
-| `src/ai_saathi/` | Package: `prompts.py` (prompt loader), `chat.py` (API call), `cli.py` (chat loop), `evals.py` (eval runner) |
+| `src/ai_saathi/` | Package: `prompts.py` (prompt loader), `chat.py` (local model calls), `model.py` (fake or real model for the web app), `web/` (web app and its page), `cli.py` (terminal chat), `evals.py` (eval runner) |
 | `prompts/` | System prompt — treat as code; re-run evals after any change |
 | `content/roles/` | Curated role examples, one per file, from `content/_template.md` |
 | `evals/` | `cases.yaml`, `rubric.md`, and local run transcripts in `runs/` (gitignored) |

@@ -1,0 +1,130 @@
+/* Calm, plain, large text, high contrast. Light theme only (the testers' preference is unknown;
+   light is the safest default for readability on a laptop). */
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --text: #1c1c1c;
+  --muted: #4a4a4a;
+  --accent: #1f5f8b;
+  --accent-text: #ffffff;
+  --user: #e4eef6;
+  --border: #d4d0c8;
+  --error-bg: #fdecea;
+  --error: #8a1c1c;
+  --radius: 12px;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 20px; }
+
+body {
+  margin: 0 auto;
+  max-width: 52rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari", sans-serif;
+  line-height: 1.55;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 { margin: 0; font-size: 1.6rem; color: var(--accent); }
+.tagline { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.notice {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  background: #fff6d6;
+  font-size: 0.85rem;
+}
+
+.log {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  padding: 1rem 0;
+}
+
+.msg {
+  max-width: 92%;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.msg.user { align-self: flex-end; background: var(--user); border-color: transparent; }
+.msg.bot { align-self: flex-start; }
+.msg.error { background: var(--error-bg); color: var(--error); border-color: transparent; }
+.msg p { margin: 0 0 0.6rem; }
+.msg p:last-child { margin-bottom: 0; }
+.msg h2, .msg h3, .msg h4 { margin: 0.6rem 0 0.3rem; font-size: 1.05rem; }
+.msg ul, .msg ol { margin: 0 0 0.6rem; padding-left: 1.3rem; }
+.msg blockquote { margin: 0 0 0.6rem; padding-left: 0.8rem; border-left: 4px solid var(--border); color: var(--muted); }
+.msg code { background: #f0ede6; padding: 0 0.25rem; border-radius: 4px; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 0.6rem; }
+.msg table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+.msg th, .msg td { border: 1px solid var(--border); padding: 0.4rem 0.55rem; text-align: left; vertical-align: top; }
+.msg th { background: #f0ede6; }
+
+.composer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.75rem 0 1rem;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+
+textarea {
+  flex: 1;
+  resize: vertical;
+  min-height: 3rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+textarea:focus { outline: none; border-color: var(--accent); }
+
+button {
+  font: inherit;
+  padding: 0.55rem 1.1rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-text);
+  cursor: pointer;
+}
+button.secondary { background: transparent; color: var(--accent); }
+button:disabled { opacity: 0.55; cursor: wait; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  html { font-size: 18px; }
+  .top { flex-direction: column; align-items: flex-start; }
+  .msg { max-width: 100%; }
+}

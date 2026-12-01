@@ -66,3 +66,16 @@ Append dated entries; supersede old ones explicitly rather than rewriting them.
   adoption. Bot replies in the user's language. UI: local FastAPI web app
   (Gradio dropped; see `docs/decisions.md`). Full v1 plan: guided start, summary card, feedback,
   review page, real model last.
+
+## 2026-12-01 — Web app skeleton
+- `model.py`: `ChatModel` protocol; `FakeModel` (canned reply in `fake_reply.md`, labelled "Practice
+  mode") and `OllamaModel` (wraps `chat.stream`). `AI_SAATHI_BACKEND` picks; default `fake` until the
+  real-model milestone. CLI and evals still call `chat.py` directly (always the real model).
+- `web/__init__.py`: `create_app(model)` (tests inject a model). Sessions in memory, keyed by an
+  HttpOnly SameSite=strict cookie. The first model chunk is pulled before responding so
+  `ModelUnavailable` becomes a 503 JSON error, not a broken stream. History is updated only after a
+  complete reply.
+- Security for a localhost app: bind 127.0.0.1; TrustedHostMiddleware (DNS rebinding); strict CSP
+  (no inline script, no external sources) so all JS lives in `web/static/*.js`; API docs disabled.
+- `web/static/markdown.js` escapes all text before adding markup (tested with node: injected
+  script/img/iframe come out as text; tables and Hindi render).
