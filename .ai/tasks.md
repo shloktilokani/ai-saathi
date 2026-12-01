@@ -4,7 +4,7 @@ Living status — update in place. Roadmap context: `docs/roadmap.md`.
 
 ## In flight — v1 web app (real model last; fake model until then)
 - [x] Web skeleton: FastAPI app, `ai-saathi-web`, fake/real model interface, streamed chat page.
-- [ ] Guided start: consent checkbox, field and task buttons (`content/fields.yaml`), suggested replies.
+- [x] Guided start: consent checkbox, field and task buttons (`content/fields.yaml`), suggested replies.
 - [ ] Summary card: structured summary (JSON schema), copy prompt, print / save as PDF.
 - [ ] Feedback + review page: SQLite store gated on consent, 3 questions, `/review`, delete.
 - [ ] Real model: download `gemma4:12b` + `qwen3.5:9b`, 3-model comparison, prompt fix (skip intake

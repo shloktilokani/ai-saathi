@@ -61,8 +61,69 @@ def test_session_cookie_is_httponly_and_samesite(client):
     assert "SameSite=strict" in cookie
 
 
-def test_session_reports_practice_mode(client):
-    assert start(client).json() == {"model": "fake", "practice": True}
+def test_session_reports_practice_mode_and_no_consent_by_default(client):
+    assert start(client).json() == {"model": "fake", "practice": True, "consent": False}
+
+
+def test_session_records_consent(client):
+    res = client.post("/api/session", json={"consent": True})
+    assert res.json()["consent"] is True
+
+
+def test_fields_endpoint_lists_work_areas(client):
+    data = client.get("/api/fields").json()
+    ids = [f["id"] for f in data["fields"]]
+    assert {"finance", "government", "software", "office"} <= set(ids)
+    assert data["other_id"] == "other"
+    assert all(f["tasks"] for f in data["fields"])
+
+
+def test_guided_start_sends_composed_intro(client, model):
+    start(client)
+    res = client.post(
+        "/api/start",
+        json={
+            "field_id": "government",
+            "tasks": ["Drafting official letters", " ", "Maintaining files"],
+        },
+    )
+    assert res.status_code == 200
+    assert res.text == "Hello there"
+    first = model.seen[0][0]["content"]
+    assert first.startswith("I work in a government office.")
+    assert "- Drafting official letters\n- Maintaining files" in first
+
+
+def test_guided_start_other_field_uses_own_words(client, model):
+    start(client)
+    res = client.post(
+        "/api/start", json={"field_id": "other", "other_field": "a hospital", "tasks": ["Rosters"]}
+    )
+    assert res.status_code == 200
+    assert model.seen[0][0]["content"].startswith("I work in a hospital.")
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        {"field_id": "nope", "tasks": ["x"]},
+        {"field_id": "finance", "tasks": []},
+        {"field_id": "finance", "tasks": ["  "]},
+        {"field_id": "other", "other_field": " ", "tasks": ["x"]},
+        {"field_id": "finance", "tasks": ["x" * 201]},
+        {"field_id": "finance", "tasks": ["x"] * 11},
+    ],
+)
+def test_guided_start_rejects_bad_choices(client, body):
+    start(client)
+    assert client.post("/api/start", json=body).status_code == 422
+
+
+def test_guided_start_only_once_per_conversation(client):
+    start(client)
+    body = {"field_id": "finance", "tasks": ["Reports"]}
+    assert client.post("/api/start", json=body).status_code == 200
+    assert client.post("/api/start", json=body).status_code == 409
 
 
 def test_chat_streams_reply_and_keeps_history(client, model):

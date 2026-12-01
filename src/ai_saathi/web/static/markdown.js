@@ -66,6 +66,14 @@
         continue;
       }
 
+      // A table row without its "| --- |" divider (yet): happens while a reply is still
+      // streaming in. Show it as plain text; the next render will draw the full table.
+      if (isTableRow(line)) {
+        out.push(`<p>${inline(line)}</p>`);
+        i++;
+        continue;
+      }
+
       if (/^\s*>\s?/.test(line)) {
         const quoted = [];
         while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
@@ -80,6 +88,10 @@
       while (i < lines.length && lines[i].trim() && !isTableRow(lines[i]) &&
              !/^(#{1,4})\s+/.test(lines[i]) && !/^\s*([-*]|\d+[.)])\s+/.test(lines[i]) &&
              !/^\s*>/.test(lines[i])) {
+        para.push(inline(lines[i]));
+        i++;
+      }
+      if (!para.length) { // never stall on a line no branch claimed
         para.push(inline(lines[i]));
         i++;
       }
